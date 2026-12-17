@@ -7,10 +7,10 @@
   max-width: 1040px;
   margin: 0 auto;
   background-color: #ffffff;
-  border: 1px solid #e6dcf8;
-  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   padding: 24px 28px;
-  box-shadow: 0 10px 26px rgba(126, 98, 196, 0.1);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
 }
 
 .page-header-row {
@@ -25,40 +25,39 @@
 .page-header-row h2 {
   margin: 0;
   font-size: 21px;
-  color: #4c377a;
+  color: #062a5e;
 }
 
 .btn-primary-link,
 .btn-reset {
   display: inline-block;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
 }
 
 .btn-primary-link {
-  background: linear-gradient(135deg, #9b7ee8 0%, #8363db 100%);
+  background-color: #1674b0;
   color: #ffffff;
 }
 
 .btn-primary-link:hover {
-  opacity: 0.93;
+  background-color: #0f5c8f;
 }
 
 .btn-reset {
-  background-color: #f1ebfc;
-  color: #4c377a;
-  border: 1px solid #d8cbf2;
+  background-color: #e2e8f0;
+  color: #1e293b;
 }
 
 .alert-success {
-  background-color: #f3e8ff;
-  color: #5b21b6;
-  border: 1px solid #d8b4fe;
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   margin-bottom: 16px;
   font-size: 14px;
   font-weight: 600;
@@ -75,32 +74,24 @@
   flex: 1;
   min-width: 220px;
   padding: 8px 12px;
-  border: 1px solid #d8cbf2;
-  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
   font-size: 14px;
-  background-color: #fcfaff;
-}
-
-.search-box input[type="text"]:focus {
-  outline: none;
-  border-color: #9e82e8;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(158, 130, 232, 0.2);
 }
 
 .search-box button {
   padding: 8px 18px;
-  background: linear-gradient(135deg, #8b6ce0 0%, #7150cb 100%);
+  background-color: #062a5e;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .search-box button:hover {
-  opacity: 0.94;
+  background-color: #0d438c;
 }
 
 .table-responsive {
@@ -116,7 +107,7 @@
 .data-table th,
 .data-table td {
   padding: 9px 10px;
-  border: 1px solid #ebe3fa;
+  border: 1px solid #e2e8f0;
   text-align: left;
   vertical-align: middle;
 }
@@ -131,21 +122,21 @@
 }
 
 .data-table thead th {
-  background: linear-gradient(135deg, #9a7ee6 0%, #8262d9 100%);
+  background-color: #062a5e;
   color: #ffffff;
   font-weight: 600;
 }
 
 .data-table tbody tr:nth-child(even) {
-  background-color: #faf7ff;
+  background-color: #f8fafc;
 }
 
 .data-table tbody tr:hover {
-  background-color: #f2ebff;
+  background-color: #eff6ff;
 }
 
 .data-table td a {
-  color: #6d4cd2;
+  color: #1674b0;
   font-weight: 600;
   text-decoration: none;
 }
@@ -156,6 +147,6 @@
 
 .empty-row {
   text-align: center !important;
-  color: #7c6d9c;
+  color: #64748b;
   padding: 20px !important;
 }
