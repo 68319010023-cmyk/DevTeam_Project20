@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="styleindex.css">
 <header class="top-banner">
   <h1>ระบบรับสมัครนักเรียนออนไลน์</h1>
   <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
