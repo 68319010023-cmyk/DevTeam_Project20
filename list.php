@@ -19,8 +19,12 @@ if ($search !== "") {
 <head>
   <meta charset="UTF-8">
   <title>รายชื่อผู้สมัคร - วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
+
+
   <link rel="stylesheet" href="styleindex.css">
-  <link rel="stylesheet" href="stylesubpage.css">
+<link rel="stylesheet" href="stylelist.css">
+
+
 </head>
 <body>
   <?php include "menu.php"; ?>
