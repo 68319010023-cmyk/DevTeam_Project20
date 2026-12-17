@@ -9,15 +9,15 @@ if ($resTotal && $r = $resTotal->fetch_assoc()) {
 
 $pvc = 0;
 $pvs = 0;
-$resLevel = $conn->query("SELECT level, COUNT(*) AS cnt FROM student GROUP BY level");
+$resLevel = $conn->query("SELECT std_level, COUNT(*) AS cnt FROM student GROUP BY std_level");
 if ($resLevel) {
     while ($r = $resLevel->fetch_assoc()) {
-        if ($r["level"] === "ปวช.") $pvc = (int)$r["cnt"];
-        if ($r["level"] === "ปวส.") $pvs = (int)$r["cnt"];
+        if ($r["std_level"] === "ปวช.") $pvc = (int)$r["cnt"];
+        if ($r["std_level"] === "ปวส.") $pvs = (int)$r["cnt"];
     }
 }
 
-$resMajor = $conn->query("SELECT level, major, COUNT(*) AS cnt FROM student GROUP BY level, major ORDER BY cnt DESC");
+$resMajor = $conn->query("SELECT std_level, std_major, COUNT(*) AS cnt FROM student GROUP BY std_level, std_major ORDER BY cnt DESC");
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -63,8 +63,8 @@ $resMajor = $conn->query("SELECT level, major, COUNT(*) AS cnt FROM student GROU
             <?php if ($resMajor && $resMajor->num_rows > 0): ?>
               <?php while ($m = $resMajor->fetch_assoc()): ?>
                 <tr>
-                  <td><?= htmlspecialchars($m["level"] ?? "") ?></td>
-                  <td><?= htmlspecialchars($m["major"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($m["std_level"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($m["std_major"] ?? "") ?></td>
                   <td><?= (int)$m["cnt"] ?></td>
                 </tr>
               <?php endwhile; ?>

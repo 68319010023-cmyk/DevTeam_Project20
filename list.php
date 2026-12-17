@@ -5,7 +5,7 @@ $search = trim($_GET["q"] ?? "");
 if ($search !== "") {
     $like = "%" . $search . "%";
     $stmt = $conn->prepare(
-        "SELECT * FROM student WHERE citizen_id LIKE ? OR fullname LIKE ? OR major LIKE ? ORDER BY id DESC"
+        "SELECT * FROM student WHERE citizen_id LIKE ? OR std_fullname LIKE ? OR std_major LIKE ? ORDER BY id DESC"
     );
     $stmt->bind_param("sss", $like, $like, $like);
     $stmt->execute();
@@ -19,12 +19,8 @@ if ($search !== "") {
 <head>
   <meta charset="UTF-8">
   <title>รายชื่อผู้สมัคร - วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
-
-
   <link rel="stylesheet" href="styleindex.css">
-<link rel="stylesheet" href="stylelist.css">
-
-
+  <link rel="stylesheet" href="stylelist.css">
 </head>
 <body>
   <?php include "menu.php"; ?>
@@ -67,11 +63,11 @@ if ($search !== "") {
                 <tr>
                   <td><?= $i++ ?></td>
                   <td><?= htmlspecialchars($row["citizen_id"] ?? "") ?></td>
-                  <td><?= htmlspecialchars($row["prefix"] ?? "") ?></td>
-                  <td><?= htmlspecialchars($row["fullname"] ?? "") ?></td>
-                  <td><?= htmlspecialchars($row["level"] ?? "") ?></td>
-                  <td><?= htmlspecialchars($row["major"] ?? "") ?></td>
-                  <td><?= htmlspecialchars($row["apply_date"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($row["std_title"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($row["std_fullname"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($row["std_level"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($row["std_major"] ?? "") ?></td>
+                  <td><?= htmlspecialchars($row["std_date"] ?? "") ?></td>
                 </tr>
               <?php endwhile; ?>
             <?php else: ?>

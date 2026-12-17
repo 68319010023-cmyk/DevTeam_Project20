@@ -2,21 +2,21 @@
 require_once "db.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $citizen_id = trim($_POST["citizen_id"] ?? "");
-    $prefix     = trim($_POST["prefix"] ?? "");
-    $fullname   = trim($_POST["fullname"] ?? "");
-    $level      = trim($_POST["level"] ?? "");
-    $major      = trim($_POST["major"] ?? "");
-    $apply_date = trim($_POST["apply_date"] ?? "");
+    $citizen_id   = trim($_POST["citizen_id"] ?? "");
+    $std_title    = trim($_POST["prefix"] ?? "");
+    $std_fullname = trim($_POST["fullname"] ?? "");
+    $std_level    = trim($_POST["level"] ?? "");
+    $std_major    = trim($_POST["major"] ?? "");
+    $std_date_raw = trim($_POST["apply_date"] ?? "");
 
-    $apply_date_sql = !empty($apply_date)
-        ? str_replace("T", " ", $apply_date) . ":00"
+    $std_date = !empty($std_date_raw)
+        ? str_replace("T", " ", $std_date_raw) . ":00"
         : date("Y-m-d H:i:s");
 
     $stmt = $conn->prepare(
-        "INSERT INTO student (citizen_id, prefix, fullname, level, major, apply_date) VALUES (?, ?, ?, ?, ?, ?)"
+        "INSERT INTO student (citizen_id, std_title, std_fullname, std_level, std_major, std_date) VALUES (?, ?, ?, ?, ?, ?)"
     );
-    $stmt->bind_param("ssssss", $citizen_id, $prefix, $fullname, $level, $major, $apply_date_sql);
+    $stmt->bind_param("ssssss", $citizen_id, $std_title, $std_fullname, $std_level, $std_major, $std_date);
 
     if ($stmt->execute()) {
         header("Location: list.php?status=saved");
