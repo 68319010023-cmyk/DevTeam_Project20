@@ -6,72 +6,86 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #ffffff;
-  color: #111111;
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 
 /* 1. เพจเมนู */
 .top-banner {
-  background-color: #062a5e;
+  background: linear-gradient(135deg, #062a5e 0%, #0d438c 100%);
   color: #ffffff;
   text-align: center;
-  padding: 18px 16px;
+  padding: 20px 16px;
+  box-shadow: 0 2px 8px rgba(6, 42, 94, 0.22);
 }
 
 .top-banner h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 .top-banner p {
   margin: 6px 0 0;
-  font-size: 13px;
-  color: #dce6f5;
+  font-size: 13.5px;
+  color: #dbeafe;
 }
 
 .top-nav {
   background-color: #ffffff;
   text-align: center;
-  padding: 10px 16px;
-  border-bottom: 1px solid #ececec;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
 
 .top-nav a {
   display: inline-block;
-  margin: 0 10px;
+  margin: 0 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
   text-decoration: none;
-  color: #1f4e79;
+  color: #1e3a8a;
   font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
 .top-nav a:hover {
-  text-decoration: underline;
+  background-color: #eff6ff;
+  color: #062a5e;
+  text-decoration: none;
 }
 
 /* 2. เพจหน้าสมัครเรียน */
 .form-wrapper {
-  padding: 28px 16px 48px;
+  padding: 32px 16px 52px;
 }
 
 .form-card {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  border: 1px solid #222222;
-  padding: 22px 36px 28px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 26px 36px 32px;
   background-color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
 }
 
 .form-card h3 {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
   text-align: center;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
+  color: #062a5e;
+  border-bottom: 2px solid #e2e8f0;
 }
 
 .form-group {
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
 .form-group label {
@@ -79,6 +93,7 @@ body {
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
+  color: #1e293b;
 }
 
 .form-row {
@@ -99,12 +114,21 @@ body {
 .form-card input[type="text"],
 .form-card input[type="datetime-local"],
 .form-card select {
-  padding: 7px 10px;
-  border: 1px solid #8c96a0;
-  border-radius: 3px;
+  padding: 8px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
   font-size: 14px;
-  color: #222222;
+  color: #0f172a;
   background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card input[type="text"]:focus,
+.form-card input[type="datetime-local"]:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #1c84c6;
+  box-shadow: 0 0 0 3px rgba(28, 132, 198, 0.18);
 }
 
 #citizen_id {
@@ -139,17 +163,24 @@ body {
 .btn-submit {
   display: block;
   width: 100%;
-  margin-top: 18px;
-  padding: 10px 16px;
-  background-color: #1c84c6;
+  margin-top: 20px;
+  padding: 11px 16px;
+  background: linear-gradient(180deg, #2292d8 0%, #1674b0 100%);
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
+  box-shadow: 0 4px 10px rgba(22, 116, 176, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-submit:hover {
-  background-color: #156da3;
+  filter: brightness(1.05);
+  box-shadow: 0 6px 14px rgba(22, 116, 176, 0.32);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
 }
