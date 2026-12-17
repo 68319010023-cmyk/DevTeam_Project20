@@ -82,11 +82,79 @@ $titles = ["นาย", "นางสาว", "นาง"];
   <meta charset="UTF-8">
   <title>แก้ไขข้อมูลผู้สมัคร - วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
   <link rel="stylesheet" href="styleindex.css">
+  <style>
+    .edit-card {
+      max-width: 620px;
+      margin: 28px auto 48px;
+      background-color: #ffffff;
+      border: 1px solid #e6dcf8;
+      border-radius: 14px;
+      padding: 26px 30px;
+      box-shadow: 0 10px 26px rgba(126, 98, 196, 0.1);
+    }
+    .edit-card h2 {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 21px;
+      color: #4c377a;
+    }
+    .edit-field {
+      margin-bottom: 14px;
+    }
+    .edit-field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #3d2c63;
+    }
+    .edit-field input,
+    .edit-field select {
+      display: block;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d8cbf2;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #fcfaff;
+      box-sizing: border-box;
+    }
+    .edit-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .edit-actions button {
+      flex: 1;
+      margin-top: 0;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #9b7ee8 0%, #8363db 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-back-list {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 8px;
+      background-color: #f1ebfc;
+      color: #4c377a;
+      border: 1px solid #d8cbf2;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
   <?php include "menu.php"; ?>
 
-  <main class="container">
+  <div class="edit-card">
     <h2>แก้ไขข้อมูลผู้สมัครเข้าเรียน</h2>
 
     <?php if ($error !== ""): ?>
@@ -96,47 +164,62 @@ $titles = ["นาย", "นางสาว", "นาง"];
     <form method="POST" action="edit.php?id=<?= $id ?>">
       <input type="hidden" name="id" value="<?= $id ?>">
 
-      <label for="citizen_id">เลขประจำตัวประชาชน (13 หลัก)</label>
-      <input type="text" id="citizen_id" name="citizen_id" maxlength="13" value="<?= htmlspecialchars($student["citizen_id"] ?? "") ?>" required>
+      <div class="edit-field">
+        <label for="citizen_id">เลขประจำตัวประชาชน (13 หลัก)</label>
+        <input type="text" id="citizen_id" name="citizen_id" maxlength="13" value="<?= htmlspecialchars($student["citizen_id"] ?? "") ?>" required>
+      </div>
 
-      <label for="std_title">คำนำหน้า</label>
-      <select id="std_title" name="std_title">
-        <option value="">เลือก</option>
-        <?php foreach ($titles as $t): ?>
-          <option value="<?= htmlspecialchars($t) ?>" <?= ($student["std_title"] ?? "") === $t ? "selected" : "" ?>>
-            <?= htmlspecialchars($t) ?>
-          </option>
-        <?php endforeach; ?>
-      </select>
+      <div class="edit-field">
+        <label for="std_title">คำนำหน้า</label>
+        <select id="std_title" name="std_title">
+          <option value="">เลือก</option>
+          <?php foreach ($titles as $t): ?>
+            <option value="<?= htmlspecialchars($t) ?>" <?= ($student["std_title"] ?? "") === $t ? "selected" : "" ?>>
+              <?= htmlspecialchars($t) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
 
-      <label for="std_fullname">ชื่อ-นามสกุล</label>
-      <input type="text" id="std_fullname" name="std_fullname" value="<?= htmlspecialchars($student["std_fullname"] ?? "") ?>" required>
+      <div class="edit-field">
+        <label for="std_fullname">ชื่อ-นามสกุล</label>
+        <input type="text" id="std_fullname" name="std_fullname" value="<?= htmlspecialchars($student["std_fullname"] ?? "") ?>" required>
+      </div>
 
-      <label for="std_level">ระดับการศึกษาที่ต้องการสมัคร</label>
-      <select id="std_level" name="std_level" required>
-        <option value="">--กรุณาเลือกระดับการศึกษา--</option>
-        <?php foreach ($levels as $lv): ?>
-          <option value="<?= htmlspecialchars($lv) ?>" <?= ($student["std_level"] ?? "") === $lv ? "selected" : "" ?>>
-            <?= htmlspecialchars($lv) ?>
-          </option>
-        <?php endforeach; ?>
-      </select>
+      <div class="edit-field">
+        <label for="std_level">ระดับการศึกษาที่ต้องการสมัคร</label>
+        <select id="std_level" name="std_level" required>
+          <option value="">--กรุณาเลือกระดับการศึกษา--</option>
+          <?php foreach ($levels as $lv): ?>
+            <option value="<?= htmlspecialchars($lv) ?>" <?= ($student["std_level"] ?? "") === $lv ? "selected" : "" ?>>
+              <?= htmlspecialchars($lv) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
 
-      <label for="std_major">สาขาวิชาที่สมัคร</label>
-      <select id="std_major" name="std_major" required>
-        <option value="">-- กรุณาเลือกสาขาวิชา --</option>
-        <?php foreach ($majors as $mj): ?>
-          <option value="<?= htmlspecialchars($mj) ?>" <?= ($student["std_major"] ?? "") === $mj ? "selected" : "" ?>>
-            <?= htmlspecialchars($mj) ?>
-          </option>
-        <?php endforeach; ?>
-      </select>
+      <div class="edit-field">
+        <label for="std_major">สาขาวิชาที่สมัคร</label>
+        <select id="std_major" name="std_major" required>
+          <option value="">-- กรุณาเลือกสาขาวิชา --</option>
+          <?php foreach ($majors as $mj): ?>
+            <option value="<?= htmlspecialchars($mj) ?>" <?= ($student["std_major"] ?? "") === $mj ? "selected" : "" ?>>
+              <?= htmlspecialchars($mj) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
 
-      <label for="std_date">วันที่สมัคร</label>
-      <input type="datetime-local" id="std_date" name="std_date" value="<?= htmlspecialchars($dtValue) ?>">
+      <div class="edit-field">
+        <label for="std_date">วันที่สมัคร</label>
+        <input type="datetime-local" id="std_date" name="std_date" value="<?= htmlspecialchars($dtValue) ?>">
+      </div>
 
-      <button type="submit">บันทึกการแก้ไข</button>
+      <div class="edit-actions">
+        <button type="submit">บันทึกการแก้ไข</button>
+        <a href="list.php" class="btn-back-list">ยกเลิก</a>
+      </div>
     </form>
-  </main>
+  </div>
 </body>
 </html>
