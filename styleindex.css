@@ -1,177 +1,186 @@
 * {
   box-sizing: border-box;
+  font-family: "Sarabun", "Tahoma", sans-serif;
 }
 
-html,
 body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
-  font-family: "Segoe UI", Tahoma, sans-serif;
-  background: linear-gradient(180deg, #f8f4ff 0%, #efe7fc 100%) !important;
-  color: #2f2347 !important;
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 
-/* ส่วนหัวด้านบน (เดิมสีน้ำเงินเข้ม -> เปลี่ยนเป็นม่วงพลาสเทล) */
-header,
-.header,
-.top-header,
-.site-header,
-.banner,
-.navbar-top {
-  background: linear-gradient(135deg, #a790e8 0%, #c2b0f5 100%) !important;
-  background-color: #b5a2ef !important;
-  color: #ffffff !important;
+/* 1. เพจเมนู */
+.top-banner {
+  background: linear-gradient(135deg, #062a5e 0%, #0d438c 100%);
+  color: #ffffff;
   text-align: center;
-  padding: 18px 16px 12px;
-  box-shadow: 0 4px 14px rgba(133, 104, 204, 0.16);
+  padding: 20px 16px;
+  box-shadow: 0 2px 8px rgba(6, 42, 94, 0.22);
 }
 
-header h1,
-.header h1,
-.top-header h1,
-.site-header h1,
-.banner h1,
-header p,
-.header p,
-.top-header p,
-.site-header p,
-.banner p {
-  color: #ffffff !important;
-  margin-top: 0;
+.top-banner h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
-/* แถบเมนูนำทาง (สมัครเรียน | รายชื่อผู้สมัคร | สรุปผล) */
-nav,
-.nav,
-.menu,
-.navbar,
-.nav-menu {
-  background-color: #ffffff !important;
-  border-bottom: 1px solid #e6dcf8 !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 28px;
-  padding: 10px 16px;
-  flex-wrap: wrap;
+.top-banner p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: #dbeafe;
 }
 
-nav a,
-.nav a,
-.menu a,
-.navbar a,
-.nav-menu a {
-  color: #5b458f !important;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14.5px;
+.top-nav {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.top-nav a {
+  display: inline-block;
+  margin: 0 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background-color: transparent !important;
-  transition: all 0.15s ease;
-}
-
-nav a:hover,
-.nav a:hover,
-.menu a:hover,
-.navbar a:hover,
-.nav-menu a:hover,
-nav a.active,
-.menu a.active {
-  background-color: #f3ecff !important;
-  color: #7c5dfa !important;
-}
-
-/* การ์ดฟอร์มสมัครเรียนตรงกลางหน้า */
-main,
-.main,
-.container,
-.wrapper,
-.form-container,
-.form-card,
-.card {
-  max-width: 620px;
-  margin: 28px auto 48px;
-  background-color: #ffffff !important;
-  border: 1px solid #e7ddf8 !important;
-  border-radius: 14px;
-  padding: 26px 30px;
-  box-shadow: 0 10px 26px rgba(130, 102, 199, 0.1) !important;
-}
-
-main h2,
-.container h2,
-.form-container h2,
-.form-card h2,
-.card h2,
-form h2 {
-  margin-top: 0;
-  text-align: center;
-  color: #4d377c !important;
-}
-
-label,
-.form-label {
-  display: block;
-  margin: 12px 0 6px;
+  text-decoration: none;
+  color: #1e3a8a;
   font-size: 14px;
   font-weight: 600;
-  color: #3f2d66 !important;
+  transition: all 0.2s ease;
 }
 
-input[type="text"],
-input[type="number"],
-input[type="date"],
-input[type="datetime-local"],
-select,
-textarea,
-.form-control {
+.top-nav a:hover {
+  background-color: #eff6ff;
+  color: #062a5e;
+  text-decoration: none;
+}
+
+/* 2. เพจหน้าสมัครเรียน */
+.form-wrapper {
+  padding: 32px 16px 52px;
+}
+
+.form-card {
   width: 100%;
-  padding: 9px 12px;
-  border: 1px solid #d9ccf2 !important;
-  border-radius: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 26px 36px 32px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+.form-card h3 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 700;
+  color: #062a5e;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
   font-size: 14px;
-  color: #2f2347 !important;
-  background-color: #fcfaff !important;
+  font-weight: 600;
+  color: #1e293b;
 }
 
-input:focus,
-select:focus,
-textarea:focus,
-.form-control:focus {
+.form-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.prefix-group {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.fullname-group {
+  flex: 1;
+}
+
+.form-card input[type="text"],
+.form-card input[type="datetime-local"],
+.form-card select {
+  padding: 8px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #0f172a;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card input[type="text"]:focus,
+.form-card input[type="datetime-local"]:focus,
+.form-card select:focus {
   outline: none;
-  border-color: #9e82e8 !important;
-  background-color: #ffffff !important;
-  box-shadow: 0 0 0 3px rgba(158, 130, 232, 0.22) !important;
+  border-color: #1c84c6;
+  box-shadow: 0 0 0 3px rgba(28, 132, 198, 0.18);
 }
 
-/* ปุ่มบันทึกข้อมูลการสมัคร (เดิมสีน้ำเงิน -> เปลี่ยนเป็นม่วงพลาสเทล) */
-button,
-input[type="submit"],
-.btn,
-.btn-primary,
+#citizen_id {
+  width: 240px;
+  max-width: 100%;
+}
+
+.prefix-group select {
+  width: 100%;
+}
+
+.fullname-group input[type="text"] {
+  width: 220px;
+  max-width: 100%;
+}
+
+#level {
+  width: 230px;
+  max-width: 100%;
+}
+
+#major {
+  width: 250px;
+  max-width: 100%;
+}
+
+#apply_date {
+  width: 210px;
+  max-width: 100%;
+}
+
 .btn-submit {
+  display: block;
   width: 100%;
   margin-top: 20px;
   padding: 11px 16px;
-  border: none !important;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #9d80e8 0%, #8464dc 100%) !important;
-  background-color: #8f72e2 !important;
-  color: #ffffff !important;
+  background: linear-gradient(180deg, #2292d8 0%, #1674b0 100%);
+  color: #ffffff;
   font-size: 15px;
   font-weight: 600;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(132, 100, 220, 0.25) !important;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 4px 10px rgba(22, 116, 176, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-button:hover,
-input[type="submit"]:hover,
-.btn:hover,
-.btn-primary:hover,
 .btn-submit:hover {
-  opacity: 0.94;
-  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 14px rgba(22, 116, 176, 0.32);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
 }
