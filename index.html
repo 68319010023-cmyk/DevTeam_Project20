@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบรับสมัครนักเรียนออนไลน์ - วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
+</head>
+<body>
+  <h1>ระบบรับสมัครนักเรียนออนไลน์</h1>
+  <h2>วิทยาลัยอาชีวศึกษาสิงห์บุรี</h2>
+  <nav>
+    <a href="index.html">สมัครเรียน</a> |
+    <a href="list.php">รายชื่อผู้สมัคร</a> |
+    <a href="summary.php">สรุปผล</a>
+  </nav>
+  <hr>
+  <h3>ฟอร์มสมัครเข้าเรียน</h3>
+  <form action="save.php" method="POST">
+    <p>เลขประจำตัวประชาชน (13 หลัก): <input type="text" name="citizen_id" placeholder="X-XXXX-XXXXX-XX-X"></p>
+    <p>คำนำหน้า:
+      <select name="prefix">
+        <option value="">เลือก</option>
+        <option value="นาย">นาย</option>
+        <option value="นางสาว">นางสาว</option>
+      </select>
+    </p>
+    <p>ชื่อ-นามสกุล: <input type="text" name="fullname" placeholder="กรุณาระบุชื่อ-สกุล"></p>
+    <p>ระดับการศึกษาที่ต้องการสมัคร:
+      <select name="level">
+        <option value="">--กรุณาเลือกระดับการศึกษา--</option>
+        <option value="ปวช.">ปวช.</option>
+        <option value="ปวส.">ปวส.</option>
+      </select>
+    </p>
+    <p>สาขาวิชาที่สมัคร:
+      <select name="major">
+        <option value="">-- กรุณาเลือกสาขาวิชา --</option>
+        <option value="เทคโนโลยีสารสนเทศ">เทคโนโลยีสารสนเทศ</option>
+        <option value="คอมพิวเตอร์ธุรกิจ">คอมพิวเตอร์ธุรกิจ</option>
+        <option value="เทคโนโลยีธุรกิจดิจิทัล">เทคโนโลยีธุรกิจดิจิทัล</option>
+        <option value="การบัญชี">การบัญชี</option>
+      </select>
+    </p>
+    <p>วันที่สมัคร: <input type="datetime-local" name="apply_date" value="2026-12-17T07:58"></p>
+    <button type="submit">บันทึกข้อมูลการสมัคร</button>
+  </form>
+</body>
+</html>
