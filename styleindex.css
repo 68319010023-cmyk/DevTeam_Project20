@@ -2,135 +2,175 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  padding: 0;
+  min-height: 100%;
   font-family: "Segoe UI", Tahoma, sans-serif;
-  background: linear-gradient(180deg, #f8f5ff 0%, #f1ebfc 100%);
-  color: #2e2344;
+  background: linear-gradient(180deg, #f8f4ff 0%, #efe7fc 100%) !important;
+  color: #2f2347 !important;
 }
 
-/* ส่วนหัวและแถบเมนู */
-.site-header,
+/* ส่วนหัวด้านบน (เดิมสีน้ำเงินเข้ม -> เปลี่ยนเป็นม่วงพลาสเทล) */
+header,
+.header,
 .top-header,
-header {
-  background: linear-gradient(135deg, #9b87d8 0%, #b7a6eb 100%);
-  color: #ffffff;
+.site-header,
+.banner,
+.navbar-top {
+  background: linear-gradient(135deg, #a790e8 0%, #c2b0f5 100%) !important;
+  background-color: #b5a2ef !important;
+  color: #ffffff !important;
   text-align: center;
   padding: 18px 16px 12px;
-  box-shadow: 0 4px 14px rgba(123, 97, 196, 0.16);
+  box-shadow: 0 4px 14px rgba(133, 104, 204, 0.16);
 }
 
-.site-header h1,
+header h1,
+.header h1,
 .top-header h1,
-header h1 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.site-header p,
+.site-header h1,
+.banner h1,
+header p,
+.header p,
 .top-header p,
-header p {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  color: #f5f0ff;
+.site-header p,
+.banner p {
+  color: #ffffff !important;
+  margin-top: 0;
 }
 
-.nav-menu,
-nav {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e4daf7;
+/* แถบเมนูนำทาง (สมัครเรียน | รายชื่อผู้สมัคร | สรุปผล) */
+nav,
+.nav,
+.menu,
+.navbar,
+.nav-menu {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e6dcf8 !important;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 28px;
   padding: 10px 16px;
   flex-wrap: wrap;
 }
 
-.nav-menu a,
-nav a {
+nav a,
+.nav a,
+.menu a,
+.navbar a,
+.nav-menu a {
+  color: #5b458f !important;
   text-decoration: none;
-  color: #5b468c;
   font-weight: 600;
   font-size: 14.5px;
   padding: 6px 14px;
   border-radius: 999px;
+  background-color: transparent !important;
   transition: all 0.15s ease;
 }
 
+nav a:hover,
+.nav a:hover,
+.menu a:hover,
+.navbar a:hover,
 .nav-menu a:hover,
-nav a:hover {
-  background-color: #f2ebff;
-  color: #7c5dfa;
+nav a.active,
+.menu a.active {
+  background-color: #f3ecff !important;
+  color: #7c5dfa !important;
 }
 
-/* การ์ดฟอร์มสมัครเรียน */
-.form-wrapper,
-.container {
+/* การ์ดฟอร์มสมัครเรียนตรงกลางหน้า */
+main,
+.main,
+.container,
+.wrapper,
+.form-container,
+.form-card,
+.card {
   max-width: 620px;
   margin: 28px auto 48px;
-  background-color: #ffffff;
-  border: 1px solid #e6dcf8;
+  background-color: #ffffff !important;
+  border: 1px solid #e7ddf8 !important;
   border-radius: 14px;
   padding: 26px 30px;
-  box-shadow: 0 10px 26px rgba(126, 98, 196, 0.1);
+  box-shadow: 0 10px 26px rgba(130, 102, 199, 0.1) !important;
 }
 
-.form-wrapper h2,
-.container h2 {
-  margin: 0 0 20px;
+main h2,
+.container h2,
+.form-container h2,
+.form-card h2,
+.card h2,
+form h2 {
+  margin-top: 0;
   text-align: center;
-  font-size: 21px;
-  color: #4c377a;
+  color: #4d377c !important;
 }
 
-label {
+label,
+.form-label {
   display: block;
   margin: 12px 0 6px;
   font-size: 14px;
   font-weight: 600;
-  color: #3d2c63;
+  color: #3f2d66 !important;
 }
 
 input[type="text"],
+input[type="number"],
+input[type="date"],
 input[type="datetime-local"],
-select {
+select,
+textarea,
+.form-control {
   width: 100%;
   padding: 9px 12px;
-  border: 1px solid #d8cbf2;
+  border: 1px solid #d9ccf2 !important;
   border-radius: 8px;
   font-size: 14px;
-  color: #2e2344;
-  background-color: #fcfaff;
+  color: #2f2347 !important;
+  background-color: #fcfaff !important;
 }
 
-input[type="text"]:focus,
-input[type="datetime-local"]:focus,
-select:focus {
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
   outline: none;
-  border-color: #9e82e8;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(158, 130, 232, 0.2);
+  border-color: #9e82e8 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(158, 130, 232, 0.22) !important;
 }
 
-button[type="submit"],
+/* ปุ่มบันทึกข้อมูลการสมัคร (เดิมสีน้ำเงิน -> เปลี่ยนเป็นม่วงพลาสเทล) */
+button,
+input[type="submit"],
+.btn,
+.btn-primary,
 .btn-submit {
   width: 100%;
   margin-top: 20px;
   padding: 11px 16px;
-  border: none;
+  border: none !important;
   border-radius: 8px;
-  background: linear-gradient(135deg, #9b7ee8 0%, #8363db 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #9d80e8 0%, #8464dc 100%) !important;
+  background-color: #8f72e2 !important;
+  color: #ffffff !important;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(131, 99, 219, 0.25);
+  box-shadow: 0 4px 12px rgba(132, 100, 220, 0.25) !important;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-button[type="submit"]:hover,
+button:hover,
+input[type="submit"]:hover,
+.btn:hover,
+.btn-primary:hover,
 .btn-submit:hover {
   opacity: 0.94;
   transform: translateY(-1px);
