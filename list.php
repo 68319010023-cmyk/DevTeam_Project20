@@ -1,6 +1,7 @@
 <?php
 require_once "db.php";
 $search = trim($_GET["q"] ?? "");
+$status = $_GET["status"] ?? "";
 
 if ($search !== "") {
     $like = "%" . $search . "%";
@@ -32,8 +33,12 @@ if ($search !== "") {
         <a href="index.php" class="btn-primary-link">+ สมัครเรียนเพิ่ม</a>
       </div>
 
-      <?php if (isset($_GET["status"]) && $_GET["status"] === "saved"): ?>
+      <?php if ($status === "saved"): ?>
         <div class="alert-success">บันทึกข้อมูลการสมัครเรียบร้อยแล้วครับ</div>
+      <?php elseif ($status === "updated"): ?>
+        <div class="alert-success">แก้ไขข้อมูลผู้สมัครเรียบร้อยแล้วครับ</div>
+      <?php elseif ($status === "deleted"): ?>
+        <div class="alert-success">ลบข้อมูลผู้สมัครเรียบร้อยแล้วครับ</div>
       <?php endif; ?>
 
       <form method="GET" action="list.php" class="search-box">
@@ -55,11 +60,14 @@ if ($search !== "") {
               <th>ระดับการศึกษา</th>
               <th>สาขาวิชา</th>
               <th>วันที่สมัคร</th>
+              <th>ลบ</th>
+              <th>แก้ไข</th>
             </tr>
           </thead>
           <tbody>
             <?php if ($result && $result->num_rows > 0): ?>
               <?php $i = 1; while ($row = $result->fetch_assoc()): ?>
+                <?php $id = (int)($row["id"] ?? 0); ?>
                 <tr>
                   <td><?= $i++ ?></td>
                   <td><?= htmlspecialchars($row["citizen_id"] ?? "") ?></td>
@@ -68,11 +76,17 @@ if ($search !== "") {
                   <td><?= htmlspecialchars($row["std_level"] ?? "") ?></td>
                   <td><?= htmlspecialchars($row["std_major"] ?? "") ?></td>
                   <td><?= htmlspecialchars($row["std_date"] ?? "") ?></td>
+                  <td>
+                    <a href="delete.php?id=<?= $id ?>" onclick="return confirm('ยืนยันการลบข้อมูลผู้สมัครนี้?');">ลบ</a>
+                  </td>
+                  <td>
+                    <a href="edit.php?id=<?= $id ?>">แก้ไข</a>
+                  </td>
                 </tr>
               <?php endwhile; ?>
             <?php else: ?>
               <tr>
-                <td colspan="7" class="empty-row">ยังไม่มีข้อมูลผู้สมัครในระบบ</td>
+                <td colspan="9" class="empty-row">ยังไม่มีข้อมูลผู้สมัครในระบบ</td>
               </tr>
             <?php endif; ?>
           </tbody>
